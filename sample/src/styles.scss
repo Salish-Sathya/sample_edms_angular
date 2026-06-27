@@ -1,0 +1,18 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@include mat.core();
+
+body {
+  margin: 0;
+  font-family: Roboto, sans-serif;
+}
+.mat-mdc-select-panel {
+  z-index: 1000 !important;
+}
+.cdk-overlay-container {
+  z-index: 9999 !important;
+}
+
+.cdk-overlay-pane {
+  z-index: 9999 !important;
+}

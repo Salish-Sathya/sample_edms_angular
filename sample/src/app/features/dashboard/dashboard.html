@@ -1,0 +1,87 @@
+<mat-toolbar color="primary" class="toolbar">
+  <mat-icon>folder_open</mat-icon>
+  <span class="app-title">Document Management System</span>
+  <span class="spacer"></span>
+  <span class="org-name">Nest Digital</span>
+  <button mat-icon-button matTooltip="Logout" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="container">
+
+  <mat-sidenav mode="side" opened class="sidenav">
+
+    <!-- Home -->
+    <mat-nav-list>
+      <mat-list-item (click)="goHome()"
+                     [class.active]="activeView() === 'home'">
+        <mat-icon matListItemIcon>home</mat-icon>
+        <span matListItemTitle>Home</span>
+      </mat-list-item>
+    </mat-nav-list>
+
+    <!-- Offices -->
+    @for (office of offices; track office.id) {
+
+      <div class="sidebar-section-label">
+        <mat-icon>{{ office.icon }}</mat-icon>
+        {{ office.label }}
+      </div>
+
+      <mat-nav-list>
+        @for (dept of office.departments; track dept.id) {
+          <mat-list-item
+            (click)="selectDepartment(dept)"
+            [class.active]="selectedDept()?.id === dept.id">
+            <mat-icon matListItemIcon>{{ dept.icon }}</mat-icon>
+            <span matListItemTitle>{{ dept.label }}</span>
+          </mat-list-item>
+        }
+      </mat-nav-list>
+
+    }
+
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content class="main-content">
+
+    <!-- HOME -->
+    @if (activeView() === 'home') {
+      <div class="home-view">
+        <mat-icon class="home-icon">folder_open</mat-icon>
+        <h2>Welcome to DMS</h2>
+        <p>Select a department from the sidebar to upload or search documents.</p>
+
+        @for (office of offices; track office.id) {
+          <div class="office-card">
+            <div class="office-card-header">
+              <mat-icon>{{ office.icon }}</mat-icon>
+              <h3>{{ office.label }}</h3>
+            </div>
+            <div class="dept-list">
+              @for (dept of office.departments; track dept.id) {
+                <button class="dept-chip"
+                        (click)="selectDepartment(dept)">
+                  <mat-icon>{{ dept.icon }}</mat-icon>
+                  {{ dept.label }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+      </div>
+    }
+
+    <!-- DEPARTMENT VIEW -->
+    @if (activeView() === 'department' && selectedDept()) {
+      <app-department-view
+        [department]="selectedDept()">
+      </app-department-view>
+    }
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

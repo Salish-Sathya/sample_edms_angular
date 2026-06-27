@@ -1,0 +1,24 @@
+﻿Date	Time	Severity	PID	TID	Function	Message
+27-06-2026	23:11:40.920	 INFO	 26976	 24828	DllMain	"DLL_PROCESS_ATTACH Thu Jan  2 23:38:14 2025 11.3.2440.11"
+27-06-2026	23:11:40.934	 INFO	 26976	 24828	DllMain	"PROCESS ATTACHED"
+27-06-2026	23:11:40.939	 INFO	 26976	 22056	LateInitialization	"Intialization..."
+27-06-2026	23:11:40.943	 INFO	 26976	 22056	LoadDisplayDevicesName	"DisplayDevices : "
+27-06-2026	23:11:40.948	 INFO	 26976	 22056	LoadDisplayDevicesName	"\\.\DISPLAY1"
+27-06-2026	23:11:40.953	 INFO	 26976	 22056	LoadDisplayDevicesName	"\\.\DISPLAY2"
+27-06-2026	23:11:40.957	 INFO	 26976	 22056	LoadDisplayDevicesName	"\\.\DISPLAY3"
+27-06-2026	23:11:40.962	 INFO	 26976	 22056	LoadDisplayDevicesName	"\\.\DISPLAY4"
+27-06-2026	23:11:41.043	ERROR	 26976	 22056	LateInitialization	"std::exception caught = GetFileVersionInfoSizeW failed with 1813
+"
+27-06-2026	23:11:41.045	 INFO	 26976	 22056	LateInitialization	"Exe = C:\Program Files\Git\usr\bin\bash.exe
+ProductName = 
+FileDescription = 
+ShadowFolder = %LOCALAPPDATA%\EndpointDLP\print-shadow
+ParsingMode = Hybrid
+DeletePrinterShadowFiles = 1
+PrinterUseDisplayDevicesList = 0
+EnablePrinterEscapeProcessing = 1
+EnableWatermarkForAll = 0
+MaxPrintPages = 4294967295
+GdiPlusToken = 8091828
+ExcludedEscapes = 4117, 37, 4118, 4115, 4121, "
+27-06-2026	23:11:41.048	 INFO	 26976	 22056	LateInitialization	"Intialization finished"

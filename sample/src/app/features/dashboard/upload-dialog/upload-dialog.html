@@ -1,0 +1,91 @@
+<h2 mat-dialog-title>
+  <mat-icon>cloud_upload</mat-icon>
+  Upload Document
+</h2>
+
+<mat-dialog-content>
+
+  <!-- File Picker -->
+  <div class="file-picker">
+    <label class="file-label">
+      <mat-icon>attach_file</mat-icon>
+      {{ selectedFile ? selectedFile.name : 'Choose a file' }}
+      <input type="file" hidden (change)="onFileSelected($event)"
+             accept=".pdf,.docx,.xlsx,.txt,.png,.jpg" />
+    </label>
+  </div>
+
+  <!-- District -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>District</mat-label>
+  <input matInput [(ngModel)]="district"
+         name="district" placeholder="e.g. Ernakulam" />
+</mat-form-field>
+
+  <!-- Document Type -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Document Type</mat-label>
+  <input matInput [(ngModel)]="docType"
+         name="docType" placeholder="e.g. Deeds" />
+</mat-form-field>
+
+  <!-- Year -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Year</mat-label>
+  <input matInput [(ngModel)]="year"
+         name="year" placeholder="e.g. 2026" />
+</mat-form-field>
+
+<!-- Divider -->
+<p class="section-label">Document Metadata</p>
+
+<!-- Deed Number -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Deed Number</mat-label>
+  <input matInput [(ngModel)]="deedNumber"
+         name="deedNumber" placeholder="e.g. 123" />
+</mat-form-field>
+
+<!-- Plot Number -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Plot Number</mat-label>
+  <input matInput [(ngModel)]="plotNumber"
+         name="plotNumber" placeholder="e.g. 45" />
+</mat-form-field>
+
+<!-- User Name -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Owner Name</mat-label>
+  <input matInput [(ngModel)]="userName"
+         name="userName" placeholder="e.g. John Doe" />
+</mat-form-field>
+
+<!-- Address -->
+<mat-form-field appearance="outline" class="full-width">
+  <mat-label>Address</mat-label>
+  <input matInput [(ngModel)]="address"
+         name="address" placeholder="e.g. Kakkanad, Kochi" />
+</mat-form-field>
+  
+
+  <!-- Error Message -->
+  <div class="error-msg" *ngIf="error">
+    <mat-icon>error_outline</mat-icon>
+    {{ error }}
+  </div>
+
+  <!-- Progress Bar -->
+  <mat-progress-bar *ngIf="uploading" mode="indeterminate">
+  </mat-progress-bar>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()" [disabled]="uploading">
+    Cancel
+  </button>
+  <button mat-raised-button color="primary"
+          (click)="onUpload()" [disabled]="uploading">
+    {{ uploading ? 'Uploading...' : 'Upload' }}
+  </button>
+</mat-dialog-actions>

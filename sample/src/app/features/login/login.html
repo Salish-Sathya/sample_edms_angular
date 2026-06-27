@@ -1,0 +1,35 @@
+<div class="login-wrapper">
+    <mat-card class="login-card">
+        
+        <div class="logo-area" >
+            <mat-icon>folder_open</mat-icon>
+            <h1>Mayan EDMS</h1>
+            <p>Document Management System</p>
+        </div>
+
+            <form class="login-form" (ngSubmit)="onSubmit()">
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Username</mat-label>
+                    <input matInput [(ngModel)]="username" name="username">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" [(ngModel)]="password" name="password"/>
+                </mat-form-field>
+                <div class="error-msg" *ngIf="error">
+                    {{ error }}
+
+                </div>
+
+                <button mat-raised-button color="primary" class="full-width" type="submit">
+                    {{loading ? 'Logging in...' : 'Login'}}
+                </button>
+            </form>
+
+        
+
+       </mat-card>
+
+</div>

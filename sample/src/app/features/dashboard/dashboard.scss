@@ -1,0 +1,119 @@
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  mat-icon { font-size: 28px; }
+  .app-title { font-size: 1.25rem; font-weight: 600; margin-left: 8px; }
+  .spacer { flex: 1; }
+  .org-name { font-size: 0.75rem; opacity: 0.7; margin-right: 8px; }
+}
+
+.container { height: calc(100vh - 64px); }
+
+.sidenav {
+  width: 240px;
+  background: #fafafa;
+  border-right: 1px solid #e0e0e0;
+
+  .sidebar-section-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 16px 4px;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: #1565c0;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    mat-icon { font-size: 16px; width: 16px; height: 16px; }
+  }
+
+  mat-list-item {
+    border-radius: 8px;
+    margin: 2px 8px;
+    cursor: pointer;
+
+    &:hover { background: #f0f4ff; }
+    &.active {
+      background: #e8eaf6;
+      color: #1a237e;
+      font-weight: 600;
+    }
+  }
+}
+
+.main-content {
+  background: #f5f5f5;
+  min-height: 100%;
+}
+
+// Home
+.home-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  padding: 40px;
+  text-align: center;
+
+  .home-icon {
+    font-size: 72px;
+    width: 72px;
+    height: 72px;
+    color: #90a4ae;
+    margin-bottom: 16px;
+  }
+
+  h2 { font-size: 1.5rem; font-weight: 600; color: #333; margin: 0 0 8px; }
+  p { color: #888; margin: 0 0 32px; }
+}
+
+.office-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  width: 100%;
+  max-width: 500px;
+  margin-bottom: 16px;
+
+  .office-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #f0f4ff;
+    border-bottom: 1px solid #e0e0e0;
+
+    mat-icon { color: #1565c0; }
+    h3 { margin: 0; font-size: 1rem; font-weight: 600; color: #1a237e; }
+  }
+
+  .dept-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+}
+
+.dept-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: #444;
+  transition: all 0.2s;
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; color: #1565c0; }
+
+  &:hover { border-color: #1565c0; background: #f0f4ff; color: #1a237e; }
+}

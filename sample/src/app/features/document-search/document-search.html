@@ -1,0 +1,104 @@
+<div class="search-container">
+  <mat-card class="search-card">
+    <mat-card-header>
+      <mat-card-title>Advanced Document Search</mat-card-title>
+      <mat-card-subtitle>Dynamic configuration mapping filtered by Document Type Use Cases</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="searchForm" (ngSubmit)="onSearch()">
+        
+        <div class="form-grid">
+          <mat-form-field appearance="outline">
+            <mat-label>File Name / Document Label</mat-label>
+            <input matInput formControlName="filename" placeholder="e.g. Q4_Invoice">
+            <mat-icon matSuffix>description</mat-icon>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Search Inside File (OCR Content)</mat-label>
+            <input matInput formControlName="fileContent" placeholder="e.g. text matching terms">
+            <mat-icon matSuffix>manage_search</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="form-grid single-col">
+          <mat-form-field appearance="outline">
+            <mat-label>Document Category Use Case</mat-label>
+            <mat-select formControlName="docType">
+              <mat-option [value]="''">-- Clear Selection / Global Search --</mat-option>
+              <mat-option *ngFor="let type of docTypeKeys" [value]="type">
+                {{ formatLabel(type) }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>layers</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="metadata-section" *ngIf="activeMetadataFields.length > 0" formGroupName="dynamicMetadata">
+          <h3>Contextual Metadata Criteria</h3>
+          <div class="form-grid dynamic-grid">
+            <mat-form-field appearance="outline" *ngFor="let field of activeMetadataFields">
+              <mat-label>{{ formatLabel(field) }}</mat-label>
+              <input matInput [formControlName]="field" [placeholder]="'Enter ' + formatLabel(field)">
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button mat-button type="button" (click)="onClear()">Clear Filters</button>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+            <mat-icon>search</mat-icon> Execute Search
+          </button>
+        </div>
+
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-progress-bar mode="indeterminate" *ngIf="isLoading"></mat-progress-bar>
+
+  <mat-card class="results-card" *ngIf="searchResults.length > 0; else noData">
+    <table mat-table [dataSource]="searchResults" class="mat-elevation-z0">
+      
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> ID </th>
+        <td mat-cell *matCellDef="let doc"> #{{doc.id}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="label">
+        <th mat-header-cell *matHeaderCellDef> Document Label </th>
+        <td mat-cell *matCellDef="let doc"> <strong>{{doc.label}}</strong> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef> Type </th>
+        <td mat-cell *matCellDef="let doc"> {{doc.document_type?.label}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="created">
+        <th mat-header-cell *matHeaderCellDef> Date Added </th>
+        <td mat-cell *matCellDef="let doc"> {{doc.datetime_created | date:'mediumDate'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let doc">
+          <button mat-icon-button color="accent">
+            <mat-icon>visibility</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+
+  <ng-template #noData>
+    <div class="empty-state-notice" *ngIf="!isLoading">
+      <mat-icon>find_in_page</mat-icon>
+      <p>No active filters applied or no documents match your criteria.</p>
+    </div>
+  </ng-template>
+</div>

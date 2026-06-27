@@ -1,0 +1,257 @@
+<div class="upload-dialog">
+
+  <!-- Header -->
+  <div class="dialog-header">
+    <div class="header-left">
+      <mat-icon>cloud_upload</mat-icon>
+      <div>
+        <h2>Upload Documents</h2>
+        <p>{{ selectedDept()?.label || 'Select a department to begin' }}</p>
+      </div>
+    </div>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Stepper -->
+  <div class="stepper-bar">
+    <div class="step" [class.active]="currentStep() >= 0"
+         [class.done]="currentStep() > 0">
+      <span class="step-number">1</span>
+      <span class="step-label">Department & Type</span>
+    </div>
+    <div class="step-line" [class.active]="currentStep() > 0"></div>
+    <div class="step" [class.active]="currentStep() >= 1"
+         [class.done]="currentStep() > 1">
+      <span class="step-number">2</span>
+      <span class="step-label">Metadata</span>
+    </div>
+    <div class="step-line" [class.active]="currentStep() > 1"></div>
+    <div class="step" [class.active]="currentStep() >= 2">
+      <span class="step-number">3</span>
+      <span class="step-label">Files & Upload</span>
+    </div>
+  </div>
+
+  <div class="dialog-body">
+
+    <!-- STEP 1: Department & Doc Type -->
+    @if (currentStep() === 0) {
+      <div class="step-content">
+
+        <h3>Select Department</h3>
+        <div class="dept-grid">
+          @for (dept of departments; track dept.id) {
+            <button class="dept-btn"
+                    [class.selected]="selectedDept()?.id === dept.id"
+                    (click)="selectDepartment(dept)">
+              <mat-icon>{{ dept.icon }}</mat-icon>
+              <span>{{ dept.label }}</span>
+            </button>
+          }
+        </div>
+
+        @if (selectedDept()) {
+          <h3>Select Document Type</h3>
+          <div class="doctype-grid">
+            @for (dt of docTypes(); track dt.id) {
+              <button class="doctype-btn"
+                      [class.selected]="selectedDocType()?.id === dt.id"
+                      (click)="selectDocType(dt.id)">
+                <mat-icon>{{ dt.icon }}</mat-icon>
+                <span>{{ dt.label }}</span>
+              </button>
+            }
+          </div>
+        }
+
+        @if (selectedDocType()) {
+          <!-- Workflow / Security / Automation Notes -->
+          @if (selectedDocType()?.workflowNote) {
+            <div class="info-banner workflow">
+              <mat-icon>route</mat-icon>
+              {{ selectedDocType()?.workflowNote }}
+            </div>
+          }
+          @if (selectedDocType()?.securityNote) {
+            <div class="info-banner security">
+              <mat-icon>security</mat-icon>
+              {{ selectedDocType()?.securityNote }}
+            </div>
+          }
+          @if (selectedDocType()?.automationNote) {
+            <div class="info-banner automation">
+              <mat-icon>smart_toy</mat-icon>
+              {{ selectedDocType()?.automationNote }}
+            </div>
+          }
+        }
+
+      </div>
+    }
+
+    <!-- STEP 2: Metadata -->
+    @if (currentStep() === 1) {
+      <div class="step-content">
+
+        <div class="step-context-bar">
+          <mat-icon>{{ selectedDept()?.icon }}</mat-icon>
+          <span>{{ selectedDept()?.label }}</span>
+          <mat-icon>chevron_right</mat-icon>
+          <mat-icon>{{ selectedDocType()?.icon }}</mat-icon>
+          <span>{{ selectedDocType()?.label }}</span>
+        </div>
+
+        <h3>Document Metadata</h3>
+        <p class="help-text">Fill in the details for this document type.</p>
+
+        <div class="metadata-grid">
+          @for (field of selectedDocType()?.metadata; track field.key) {
+            <mat-form-field appearance="outline" class="meta-field">
+              <mat-label>
+                {{ field.label }}
+                @if (field.required) { <span class="required">*</span> }
+              </mat-label>
+              <input matInput
+                     [type]="field.type === 'date' ? 'date' : field.type === 'number' ? 'number' : 'text'"
+                     [placeholder]="field.placeholder || ''"
+                     [(ngModel)]="metadataValues[field.key]"
+                     [name]="field.key" />
+            </mat-form-field>
+          }
+        </div>
+
+      </div>
+    }
+
+    <!-- STEP 3: Files & Upload -->
+    @if (currentStep() === 2) {
+      <div class="step-content">
+
+        <div class="step-context-bar">
+          <mat-icon>{{ selectedDept()?.icon }}</mat-icon>
+          <span>{{ selectedDept()?.label }}</span>
+          <mat-icon>chevron_right</mat-icon>
+          <mat-icon>{{ selectedDocType()?.icon }}</mat-icon>
+          <span>{{ selectedDocType()?.label }}</span>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        @if (!uploadComplete()) {
+          <div class="drop-zone"
+               [class.drag-over]="isDragOver()"
+               (dragover)="onDragOver($event)"
+               (dragleave)="onDragLeave()"
+               (drop)="onDrop($event)">
+            <mat-icon class="drop-icon">cloud_upload</mat-icon>
+            <p class="drop-title">Drop files here or browse</p>
+            <p class="drop-hint">PDF, DOCX, XLSX, JPG, PNG — any file type</p>
+            <label class="browse-btn">
+              Browse Files
+              <input type="file" hidden multiple
+                     (change)="onFileSelected($event)" />
+            </label>
+          </div>
+        }
+
+        <!-- File List -->
+        @if (uploadFiles().length > 0) {
+          <div class="file-list">
+            @for (item of uploadFiles(); track item.file.name; let i = $index) {
+              <div class="file-item" [class]="item.status">
+                <mat-icon class="file-type-icon">
+                  {{ getFileIcon(item.file.name) }}
+                </mat-icon>
+                <div class="file-info">
+                  <span class="file-name">{{ item.file.name }}</span>
+                  <span class="file-size">
+                    {{ (item.file.size / 1024).toFixed(1) }} KB
+                  </span>
+                </div>
+                <div class="file-status">
+                  @if (item.status === 'pending') {
+                    <button mat-icon-button (click)="removeFile(i)"
+                            [disabled]="uploading()">
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  }
+                  @if (item.status === 'uploading') {
+                    <mat-icon class="spin">sync</mat-icon>
+                  }
+                  @if (item.status === 'done') {
+                    <mat-icon class="success">check_circle</mat-icon>
+                  }
+                  @if (item.status === 'error') {
+                    <mat-icon class="error-icon">error</mat-icon>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <!-- Upload Complete Summary -->
+        @if (uploadComplete()) {
+          <div class="complete-banner">
+            <mat-icon>check_circle</mat-icon>
+            <div>
+              <strong>Upload Complete!</strong>
+              <p>{{ doneCount() }} of {{ uploadFiles().length }} files uploaded successfully.</p>
+            </div>
+          </div>
+        }
+
+        <!-- Error -->
+        @if (error()) {
+          <div class="error-banner">
+            <mat-icon>error_outline</mat-icon>
+            {{ error() }}
+          </div>
+        }
+
+      </div>
+    }
+
+  </div>
+
+  <!-- Footer Actions -->
+  <div class="dialog-footer">
+    @if (currentStep() > 0 && !uploadComplete()) {
+      <button mat-button (click)="currentStep.set(currentStep() - 1)"
+              [disabled]="uploading()">
+        <mat-icon>arrow_back</mat-icon> Back
+      </button>
+    }
+    <span class="spacer"></span>
+
+    @if (currentStep() === 0) {
+      <button mat-raised-button color="primary"
+              [disabled]="!canProceedStep1()"
+              (click)="currentStep.set(1)">
+        Next <mat-icon>arrow_forward</mat-icon>
+      </button>
+    }
+    @if (currentStep() === 1) {
+      <button mat-raised-button color="primary"
+              [disabled]="!canProceedStep2()"
+              (click)="currentStep.set(2)">
+        Next <mat-icon>arrow_forward</mat-icon>
+      </button>
+    }
+    @if (currentStep() === 2 && !uploadComplete()) {
+      <button mat-raised-button color="primary"
+              [disabled]="uploading() || uploadFiles().length === 0"
+              (click)="uploadAll()">
+        <mat-icon>cloud_upload</mat-icon>
+        {{ uploading() ? 'Uploading...' : 'Upload All' }}
+      </button>
+    }
+    @if (uploadComplete()) {
+      <button mat-raised-button color="primary" (click)="close()">
+        <mat-icon>done</mat-icon> Done
+      </button>
+    }
+  </div>
+
+</div>
